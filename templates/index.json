@@ -1,13 +1,23 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
       "type": "full-bleed",
       "settings": {
+        "page_heading": false,
+        "fill_window": true,
         "ratio": "16 / 10",
         "ratio_mobile": "4 / 5",
         "colour": "birthday-pink",
-        "preview_image": "preview-hero.jpg",
-        "fill_window": true
+        "preview_image": "preview-hero.jpg"
       }
     },
     "opening-soon": {
@@ -15,6 +25,7 @@
       "settings": {
         "title": "Opening soon",
         "copy": "<p>336 Brunswick St, Fitzroy. Come to the opening party, the first cake is on us.</p>",
+        "page_title": false,
         "prompt": "",
         "button_label": "get an invite",
         "button_link": "/#sign-up",
@@ -32,6 +43,7 @@
         "cta_link": "/pages/order",
         "cta_mobile": false,
         "collection": "pies",
+        "use_current": false,
         "limit": 8,
         "button_label": "add to cart",
         "empty_text": "Pies are on their way."
@@ -55,6 +67,7 @@
       "settings": {
         "colour": "birthday-pink",
         "title": "Pre order",
+        "page_title": false,
         "copy": "<p>Pre order for Christmas. Order window and pick up dates to come.</p>",
         "button_label": "pre order",
         "button_link": "/pages/pre-order",
@@ -76,6 +89,7 @@
       "settings": {
         "title": "Suzie",
         "intro": "<p>Timeless treats. Flaky pastry, tasty fillings and smells that take you back to your childhood.</p>",
+        "page_title": false,
         "copy": "<p>Copy about Suzie and the bakery to come.</p>",
         "button_label": "about",
         "button_link": "/pages/about",
@@ -87,7 +101,7 @@
       "settings": {
         "colour": "blue-sky",
         "title": "Visit",
-        "address": "336 Brunswick St, Fitzroy VIC 3065.",
+        "address": "COMING SOON TO: 336 Brunswick St, Fitzroy VIC 3065.",
         "no_hours_text": "Hours to come.",
         "button_label": "directions",
         "button_link": "https://www.google.com/maps/dir/?api=1&destination=336+Brunswick+St%2C+Fitzroy+VIC+3065",
