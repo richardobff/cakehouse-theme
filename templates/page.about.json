@@ -15,7 +15,7 @@
         "title": "About",
         "intro": "<p>Timeless treats. Flaky pastry, tasty fillings and smells that take you back to your childhood.</p>",
         "page_title": true,
-        "copy": "<p>Suzie Hutchins has worked in kitchens since she was 14 and has two decades as a chef behind her. She opened and led the kitchens at Little Creatures in Geelong and Shadow wine bar in Perth before taking on Nathan Toleman's Liminal in Melbourne.</p>",
+        "copy": "<p>Suzie Hutchins is Melbourne through and through. She got her first kitchen job at 14 and has been in and out of Fitzroy ever since. This is where it all started.</p>",
         "button_label": "",
         "button_link": "",
         "preview_image": "preview-portrait.jpg"
@@ -24,8 +24,8 @@
     "columns": {
       "type": "text-columns",
       "settings": {
-        "left": "<p>She baked her first apple pie at Little Creatures in 2013. The idea of building something around old-school American sweet bakes stayed with her while her career took off.</p><p>Then came lockdown. Suzie had a young family and work was affected by COVID, so her husband Tommy suggested she sell her pies on Facebook Marketplace. Word got around quickly, and Cakehouse soon became a market stall.</p>",
-        "right": "<p>The markets are where Cakehouse found its feet. For three years Suzie has popped up across Melbourne every weekend, and the queue has only grown. A run of viral moments on social media helped. She has sold out every market for the past six months, and a good part of the city knows her as Suzie the Pie Lady.</p><p>Cakehouse's first shop opens at 336 Brunswick St, Fitzroy, at the end of 2026.</p>"
+        "left": "<p>Twenty years of cooking followed, some of it in Paris. Somewhere in there, back in 2013, she baked her first apple pie and never really got over it.</p><p>Then came lockdown. Kitchens shut, kids at home, and her husband Tommy said just stick the pies on Facebook Marketplace. So she did. Word got around fast. A market stall came next, then three years of weekends all over town, a queue that keeps getting longer, and a new name: Suzie the Pie Lady.</p>",
+        "right": "<p>Now she is getting a shop of her own at 336 Brunswick St, Fitzroy. Right back where she started.</p>"
       }
     },
     "image": {
