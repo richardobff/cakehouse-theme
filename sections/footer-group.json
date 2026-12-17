@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "footer",
   "name": "Footer group",
@@ -31,11 +40,24 @@
         "instagram_url": "https://www.instagram.com/cakehousepies/",
         "tiktok_url": "https://www.tiktok.com/@cakehousecollective"
       }
+    },
+    "sign-up-popup": {
+      "type": "sign-up-popup",
+      "settings": {
+        "enabled": true,
+        "delay": 10,
+        "days": 30,
+        "colour": "blue-sky",
+        "title": "Sign up",
+        "copy": "<p>Get recipes and stay up to date with Suz.</p>",
+        "button_label": "sign up"
+      }
     }
   },
   "order": [
     "sign-up",
     "follow-us",
-    "footer"
+    "footer",
+    "sign-up-popup"
   ]
 }

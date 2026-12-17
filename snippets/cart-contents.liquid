@@ -105,7 +105,7 @@
         </ul>
 
         <p class="cart__row cart__row--total">
-          <span>{{ 'cart.total' | t }}</span>
+          <span>{% if cart.taxes_included %}{{ 'cart.total_gst' | t }}{% else %}{{ 'cart.total' | t }}{% endif %}</span>
           <span>{{ cart.total_price | money }}</span>
         </p>
       </div>
@@ -116,13 +116,16 @@
 
   <div class="cart__foot">
     {%- if pie_count > 0 -%}
+      {%- if pick_up_date == blank -%}
+        <p class="cart__method-note cart__need-date" id="CartNeedDate-{{ context }}">{{ 'cart.need_date' | t }}</p>
+      {%- endif -%}
       <form class="cart__nav" action="{{ routes.cart_url }}" method="post">
         {%- if context == 'drawer' -%}
           {% render 'button', label: keep_label, style: 'outline', class: 'cart__keep', attributes: 'data-dialog-close' %}
         {%- else -%}
           {% render 'button', label: keep_label, url: shop_url, style: 'outline', class: 'cart__keep' %}
         {%- endif -%}
-        <button type="submit" name="checkout" class="button cart__checkout">{{ checkout_label }}</button>
+        <button type="submit" name="checkout" class="button cart__checkout"{% if pick_up_date == blank %} disabled aria-describedby="CartNeedDate-{{ context }}"{% endif %}>{{ checkout_label }}</button>
       </form>
     {%- else -%}
       <div class="cart__nav">

@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "404": {
     "title": "Not found",
@@ -36,7 +45,9 @@
     "delivery_checkout": "You'll confirm delivery and pay the delivery fee at checkout.",
     "slices_pick_up": "Slices are pick up only, so this order is for pick up.",
     "method_pickup": "pick up",
-    "method_delivery": "delivery"
+    "method_delivery": "delivery",
+    "total_gst": "total, incl. GST",
+    "need_date": "This order has no pick up date. Remove the pies and add them again with a date."
   },
   "customers": {
     "login": {
@@ -134,9 +145,9 @@
     "change": "change",
     "pick_up": "pick up",
     "weekdays": "M,T,W,T,F,S,S",
-    "note_label": "Note, written by hand on a card",
-    "note_hint": "Written by hand on a card with your order.",
-    "note_hint_short": "Written by hand on a card.",
+    "note_label": "Note for your order",
+    "note_hint": "A note for the team about your order.",
+    "note_hint_short": "A note for the team.",
     "rows": {
       "pie": "Pie",
       "pick_up": "Pick up",
@@ -195,7 +206,7 @@
     "info_preorder": "Pre order. Pick up from [address] on the dates shown.",
     "info_preorder_soon": "Pre orders open soon.",
     "pick_up": "pick up",
-    "message": "message",
+    "message": "note",
     "quantity": "Quantity",
     "quantity_less": "One fewer",
     "quantity_more": "One more",

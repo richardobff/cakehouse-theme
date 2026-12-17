@@ -1,0 +1,102 @@
+{%- comment -%}
+  Sign up pop up: a dialog with a title, copy and the email form from the
+  sign up block. assets/popup.js opens it once after the delay, then not
+  again for the set number of days, and never again after a sign up. It does
+  not open over another open panel (order, cart, date picker). Not rendered
+  on the cart page. In the theme editor it opens when this section is
+  selected.
+{%- endcomment -%}
+{%- if section.settings.enabled and template.name != 'cart' -%}
+  {%- liquid
+    assign email_label = 'footer.email' | t
+    assign close_label = 'general.close' | t
+    assign form_id = 'SignUpPopup-' | append: section.id
+    assign field_id = 'SignUpPopupEmail-' | append: section.id
+    assign title_id = 'SignUpPopupTitle-' | append: section.id
+  -%}
+  <dialog
+    class="sign-up-popup surface--{{ section.settings.colour }}"
+    style="--popup-colour: var(--colour-{{ section.settings.colour }});"
+    aria-labelledby="{{ title_id }}"
+    data-sign-up-popup
+    data-delay="{{ section.settings.delay }}"
+    data-days="{{ section.settings.days }}"
+  >
+    <div class="sign-up-popup__top">
+      <h2 class="sign-up-popup__title type-d4" id="{{ title_id }}">{{ section.settings.title | escape }}</h2>
+      {% render 'button', label: close_label, style: 'outline', attributes: 'data-dialog-close' %}
+    </div>
+    {%- if section.settings.copy != blank -%}
+      <div class="sign-up__copy sign-up-popup__copy">{{ section.settings.copy }}</div>
+    {%- endif -%}
+    {%- form 'customer', id: form_id, class: 'sign-up__fields sign-up-popup__fields' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter,pop-up">
+      {% render 'field',
+        id: field_id,
+        name: 'contact[email]',
+        type: 'email',
+        label: email_label,
+        autocomplete: 'email',
+        required: true
+      %}
+      {% render 'button', label: section.settings.button_label, type: 'submit' %}
+      {%- if form.posted_successfully? -%}
+        <p class="type-meta" role="status" data-sign-up-popup-posted>{{ 'footer.sign_up_success' | t }}</p>
+      {%- elsif form.errors -%}
+        <p class="type-meta" role="alert" data-sign-up-popup-posted>{{ form.errors | default_errors }}</p>
+      {%- endif -%}
+    {%- endform -%}
+  </dialog>
+  <script src="{{ 'popup.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Sign up pop up",
+  "class": "section-sign-up-popup",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show the pop up",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "delay",
+      "label": "Delay before it opens",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "unit": "s",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "days",
+      "label": "Days before it shows again",
+      "info": "For visitors who closed it without signing up.",
+      "min": 1,
+      "max": 90,
+      "step": 1,
+      "unit": "d",
+      "default": 30
+    },
+    {
+      "type": "select",
+      "id": "colour",
+      "label": "Colour",
+      "options": [
+        { "value": "blue-sky", "label": "Blue sky" },
+        { "value": "birthday-pink", "label": "Birthday pink" },
+        { "value": "clementine", "label": "Clementine" },
+        { "value": "strawberry", "label": "Strawberry" }
+      ],
+      "default": "blue-sky"
+    },
+    { "type": "text", "id": "title", "label": "Title", "default": "Sign up" },
+    { "type": "richtext", "id": "copy", "label": "Copy", "default": "<p>Get recipes and stay up to date with Suz.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "sign up" }
+  ]
+}
+{% endschema %}

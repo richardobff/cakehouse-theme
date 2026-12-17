@@ -1044,3 +1044,82 @@
     transition: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * Sign up pop up: a colour panel in the middle of the window on desktop, a
+ * sheet at the foot of the screen on mobile (assets/popup.js).
+ * ------------------------------------------------------------------------- */
+.sign-up-popup {
+  position: fixed;
+  inset: 0;
+  width: calc(684 * var(--u));
+  max-width: calc(100% - 2 * var(--page-margin));
+  max-height: calc(100dvh - 48 * var(--u));
+  margin: auto;
+  padding: calc(24 * var(--u)) calc(32 * var(--u)) calc(32 * var(--u));
+  border: 0;
+  color: var(--colour-black);
+  background-color: var(--popup-colour);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.sign-up-popup::backdrop {
+  background-color: rgb(0 0 0 / 0.2);
+}
+
+.sign-up-popup[open] {
+  animation: panel-in var(--duration-panel) var(--ease-out);
+}
+
+.sign-up-popup[open]::backdrop {
+  animation: backdrop-in var(--duration-panel) var(--ease-out);
+}
+
+.sign-up-popup__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: calc(16 * var(--u));
+}
+
+.sign-up-popup__title {
+  margin: 0;
+}
+
+.sign-up-popup__copy {
+  margin-top: calc(48 * var(--u));
+}
+
+.sign-up-popup__fields {
+  margin-top: calc(16 * var(--u));
+}
+
+@media (max-width: 749px) {
+  .sign-up-popup {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: calc(100dvh - 24px);
+    margin: 0;
+    padding: 16px var(--page-margin) 24px;
+  }
+
+  .sign-up-popup__top {
+    gap: 16px;
+  }
+
+  .sign-up-popup__copy {
+    margin-top: 32px;
+  }
+
+  .sign-up-popup__fields {
+    margin-top: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sign-up-popup[open] {
+    animation-name: fade-in;
+  }
+}
