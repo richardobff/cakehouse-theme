@@ -229,6 +229,13 @@
         "default": 2
       },
       {
+        "type": "checkbox",
+        "id": "slices_enabled",
+        "label": "Sell by the slice",
+        "info": "Off: the by the slice size is not offered on product pages or in help me order, and prices show the whole pie price. The slice variants stay on the products.",
+        "default": false
+      },
+      {
         "type": "range",
         "id": "slice_lead_days",
         "label": "Lead time for slices (to confirm)",

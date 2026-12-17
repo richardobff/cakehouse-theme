@@ -541,7 +541,8 @@
     const variantFor = (p, format) => {
       if (!p) return null;
       const match = (v, word) => (v.format || '').toLowerCase().includes(word);
-      if (format === 'slice') return p.variants.find((v) => match(v, 'slice')) || null;
+      // Theme settings > Ordering > Sell by the slice: off leaves the slice size out.
+      if (format === 'slice') return (config.rules.slices && p.variants.find((v) => match(v, 'slice'))) || null;
       return p.variants.find((v) => match(v, 'whole')) || (p.variants.length === 1 ? p.variants[0] : null);
     };
     const variant = () => variantFor(product(), state.format);

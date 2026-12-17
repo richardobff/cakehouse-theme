@@ -25,6 +25,14 @@
       assign whole_variant = variant
     endif
   endfor
+  comment
+    Theme settings > Ordering > Sell by the slice. Off: the slice variant is
+    left out, so the size row, the slice price and ?variant= links to it do
+    not show.
+  endcomment
+  unless settings.slices_enabled
+    assign slice_variant = nil
+  endunless
   assign start_variant = whole_variant | default: slice_variant | default: product.selected_or_first_available_variant
   assign start_format = 'whole'
   if whole_variant == nil

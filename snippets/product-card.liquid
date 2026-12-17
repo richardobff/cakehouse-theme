@@ -10,6 +10,34 @@
   assign colours = 'birthday-pink,clementine,blue-sky,strawberry' | split: ','
   assign colour_index = index | default: 0 | modulo: 4
   assign label = button_label | default: 'add to cart'
+  comment
+    Price: "from" the lowest price when the sizes differ. With by the slice
+    off (Theme settings > Ordering), the slice variant is left out, so the
+    card shows the whole pie price.
+  endcomment
+  assign card_price = product.price
+  assign card_from = product.price_varies
+  unless settings.slices_enabled
+    assign card_from = false
+    assign card_low = nil
+    for v in product.variants
+      assign v_name = v.title | downcase
+      if v_name contains 'slice'
+        continue
+      endif
+      if card_low == nil
+        assign card_low = v.price
+      elsif v.price != card_low
+        assign card_from = true
+        if v.price < card_low
+          assign card_low = v.price
+        endif
+      endif
+    endfor
+    if card_low != nil
+      assign card_price = card_low
+    endif
+  endunless
 -%}
 <li class="card">
   <a class="card__link" href="{{ product.url }}">
@@ -24,10 +52,11 @@
     <span class="card__name">{{ product.title | escape }}</span>
   </a>
   <p class="card__price type-product">
-    {%- if product.price_varies -%}
-      {{ 'products.from_price' | t: price: product.price_min | money }}
+    {%- if card_from -%}
+      {%- assign card_price_money = card_price | money -%}
+      {{ 'products.from_price' | t: price: card_price_money }}
     {%- else -%}
-      {{ product.price | money }}
+      {{ card_price | money }}
     {%- endif -%}
   </p>
   {%- if product.available -%}

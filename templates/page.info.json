@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "ordering": {
@@ -12,7 +21,7 @@
           "type": "question",
           "settings": {
             "question": "How far ahead do I order?",
-            "answer": "<p>Order whole pies two days ahead. Slices come from the counter on the day.</p>"
+            "answer": "<p>Order whole pies two days ahead.</p>"
           }
         },
         "q-2": {
@@ -34,7 +43,8 @@
           "settings": {
             "question": "Can I order by the slice?",
             "answer": "<p>Yes, for pick up only.</p>"
-          }
+          },
+          "disabled": true
         },
         "q-5": {
           "type": "question",

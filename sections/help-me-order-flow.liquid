@@ -286,6 +286,7 @@
     "rules": {
       "timezone": "Australia/Sydney",
       "useCaps": {{ settings.use_daily_caps | json }},
+      "slices": {{ settings.slices_enabled | json }},
       "leadDays": {{ settings.lead_time_days | default: 0 }},
       "sliceLeadDays": {{ settings.slice_lead_days | default: 0 }},
       "cutoff": {{ settings.cutoff_time | strip | json }},
