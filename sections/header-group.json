@@ -86,7 +86,7 @@
         "label": "Order a pie",
         "empty_text": "Pies are on their way.",
         "whole_label": "Whole pie",
-        "whole_note": "Serves to come",
+        "whole_note": "",
         "slice_label": "By the slice",
         "slice_note": "Pick up only",
         "note_placeholder": "Anything we should know",

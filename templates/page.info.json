@@ -35,7 +35,7 @@
           "type": "question",
           "settings": {
             "question": "Where do I pick up?",
-            "answer": "<p>336 Brunswick St, Fitzroy. Hours to come.</p>"
+            "answer": "<p>Hardimans Hotel, 521 Macaulay Road, Kensington.</p>"
           }
         },
         "q-4": {
@@ -50,14 +50,14 @@
           "type": "question",
           "settings": {
             "question": "Can I change or cancel an order?",
-            "answer": "<p>To come.</p>"
+            "answer": "<p>Email info@cakehousecollective.com as soon as you can. Orders can be changed or cancelled for a full refund up to the order cut-off, which is midday two days before pick up or delivery. After the cut-off your pie is being made and the order cannot be changed or refunded.</p>"
           }
         },
         "q-6": {
           "type": "question",
           "settings": {
             "question": "Do you deliver?",
-            "answer": "<p>To come.</p>",
+            "answer": "<p>Yes, within 20 km of Kensington. $15 within 5 km, $25 within 10 km, $35 within 15 km, $45 within 20 km.</p>",
             "answer_source": "delivery_note",
             "anchor": "delivery"
           }

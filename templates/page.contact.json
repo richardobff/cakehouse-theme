@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "form": {
@@ -18,18 +27,9 @@
           "type": "detail",
           "settings": {
             "label": "email",
-            "value": "hello@ to come",
+            "value": "info@cakehousecollective.com",
             "button_label": "email",
-            "link": ""
-          }
-        },
-        "detail-2": {
-          "type": "detail",
-          "settings": {
-            "label": "phone",
-            "value": "to come",
-            "button_label": "call",
-            "link": ""
+            "link": "mailto:info@cakehousecollective.com"
           }
         },
         "detail-3": {
@@ -62,7 +62,6 @@
       },
       "block_order": [
         "detail-1",
-        "detail-2",
         "detail-3",
         "detail-4",
         "detail-5"

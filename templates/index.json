@@ -67,11 +67,11 @@
       "type": "colour-split",
       "settings": {
         "colour": "birthday-pink",
-        "title": "Pre order",
+        "title": "Christmas",
         "page_title": false,
-        "copy": "<p>Pre order for Christmas. Order window and pick up dates to come.</p>",
-        "button_label": "pre order",
-        "button_link": "/pages/pre-order",
+        "copy": "<p>Order by Monday 21 December for Christmas.</p>",
+        "button_label": "order pies",
+        "button_link": "/collections/pies",
         "image_side": "right",
         "ratio": "4 / 5",
         "preview_image": "preview-pre-order.jpg"

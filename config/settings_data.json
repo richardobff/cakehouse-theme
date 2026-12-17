@@ -10,6 +10,9 @@
 {
   "current": {
     "pickup_product": "pick-up",
-    "preorder_collection": "pre-order"
+    "preorder_collection": "pre-order",
+    "pickup_address": "Hardimans Hotel, 521 Macaulay Road, Kensington",
+    "blackout_dates": "2026-12-25\n2026-12-26",
+    "delivery_note": "Delivery within 20 km of Kensington: $15 within 5 km, $25 within 10 km, $35 within 15 km, $45 within 20 km."
   }
 }
