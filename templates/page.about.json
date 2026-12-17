@@ -1,31 +1,42 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "about": {
       "type": "about",
       "settings": {
-        "page_title": true,
         "title": "About",
         "intro": "<p>Timeless treats. Flaky pastry, tasty fillings and smells that take you back to your childhood.</p>",
-        "copy": "<p>Copy about Suzie and the bakery to come.</p>",
+        "page_title": true,
+        "copy": "<p>Suzie Hutchins has worked in kitchens since she was 14 and has two decades as a chef behind her. She opened and led the kitchens at Little Creatures in Geelong and Shadow wine bar in Perth before taking on Nathan Toleman's Liminal in Melbourne.</p>",
         "button_label": "",
+        "button_link": "",
         "preview_image": "preview-portrait.jpg"
       }
     },
     "columns": {
       "type": "text-columns",
       "settings": {
-        "left": "<p>Holding copy. A short paragraph on how Suzie started baking and where the recipes come from.</p>",
-        "right": "<p>Holding copy. A short paragraph on the shop at 336 Brunswick St and what goes on the counter each day.</p>"
+        "left": "<p>She baked her first apple pie at Little Creatures in 2013. The idea of building something around old-school American sweet bakes stayed with her while her career took off.</p><p>Then came lockdown. Suzie had a young family and work was affected by COVID, so her husband Tommy suggested she sell her pies on Facebook Marketplace. Word got around quickly, and Cakehouse soon became a market stall.</p>",
+        "right": "<p>The markets are where Cakehouse found its feet. For three years Suzie has popped up across Melbourne every weekend, and the queue has only grown. A run of viral moments on social media helped. She has sold out every market for the past six months, and a good part of the city knows her as Suzie the Pie Lady.</p><p>Cakehouse's first shop opens at 336 Brunswick St, Fitzroy, at the end of 2026.</p>"
       }
     },
     "image": {
       "type": "full-bleed",
       "settings": {
+        "page_heading": false,
+        "fill_window": false,
         "ratio": "16 / 9",
         "ratio_mobile": "4 / 5",
         "colour": "clementine",
-        "preview_image": "preview-photo-pair-1.jpg",
-        "fill_window": false
+        "preview_image": "preview-photo-pair-1.jpg"
       }
     }
   },
