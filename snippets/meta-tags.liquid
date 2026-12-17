@@ -84,13 +84,35 @@
 {%- endif -%}
 
 {%- if request.page_type == 'product' -%}
+  {%- comment -%}
+    Share price: the lowest price, leaving out the slice variant while
+    by the slice is off (Theme settings > Ordering).
+  {%- endcomment -%}
+  {%- liquid
+    assign share_price = product.price
+    unless settings.slices_enabled
+      assign share_low = nil
+      for v in product.variants
+        assign v_name = v.title | downcase
+        if v_name contains 'slice'
+          continue
+        endif
+        if share_low == nil or v.price < share_low
+          assign share_low = v.price
+        endif
+      endfor
+      if share_low != nil
+        assign share_price = share_low
+      endif
+    endunless
+  -%}
   <script type="application/ld+json">
     {{ product | structured_data }}
   </script>
 
   <meta
     property="og:price:amount"
-    content="{{ product.price | money_without_currency | strip_html }}"
+    content="{{ share_price | money_without_currency | strip_html }}"
   >
   <meta
     property="og:price:currency"

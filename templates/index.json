@@ -38,7 +38,7 @@
       "type": "product-grid",
       "settings": {
         "title": "Order pies",
-        "copy": "<p>Pies baked in Fitzroy and picked up from the counter.</p>",
+        "copy": "<p>Pies baked in Melbourne and picked up from the counter.</p>",
         "prompt": "Not sure what to get?",
         "cta_label": "help me order",
         "cta_link": "/pages/order",

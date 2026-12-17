@@ -1,10 +1,19 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "product-grid",
       "settings": {
         "title": "Order pies",
-        "copy": "<p>Pies baked in Fitzroy and picked up from the counter.</p>",
+        "copy": "<p>Pies baked in Melbourne and picked up from the counter.</p>",
         "prompt": "Not sure what to get?",
         "cta_label": "help me order",
         "cta_link": "/pages/order",
