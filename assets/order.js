@@ -432,7 +432,7 @@
 
     async function addPie({ variantId, format, date, note, quantity = 1, method: wanted = 'pickup', resolveConflict }) {
       let cart = await json(config.routes.cartJs);
-      const existing = cart.attributes && cart.attributes['Pick up date'];
+      const existing = cart.attributes && (cart.attributes['Date'] || cart.attributes['Pick up date']);
       const hasPies = cart.items.some((item) => !isPickupLine(item));
       if (hasPies && existing && existing !== date && resolveConflict) {
         const existingMethod = cart.attributes.Method === 'delivery' ? 'delivery' : 'pickup';
@@ -464,7 +464,7 @@
       properties[dateKey(m.how)] = formatLong(date);
       if (format !== 'slice' && note && note.trim()) properties.Note = note.trim();
       await json(config.routes.add, { items: [{ id: variantId, quantity: qty, properties }] });
-      cart = await json(config.routes.update, { attributes: { 'Pick up date': date, ...methodAttributes(m) } });
+      cart = await json(config.routes.update, { attributes: { Date: date, 'Pick up date': '', ...methodAttributes(m) } });
       // Moving the order to a new date or method: the pies already in the cart follow it.
       cart = await syncLines(cart, m.how, date);
 
@@ -491,8 +491,8 @@
       }
       const attrs = cart.attributes || {};
       if (!pies.length) {
-        if (attrs['Pick up date'] || attrs.Method || attrs._delivery_wanted) {
-          await json(config.routes.update, { attributes: { 'Pick up date': '', Method: '', _delivery_wanted: '' } });
+        if (attrs.Date || attrs['Pick up date'] || attrs.Method || attrs._delivery_wanted) {
+          await json(config.routes.update, { attributes: { Date: '', 'Pick up date': '', Method: '', _delivery_wanted: '' } });
         }
       } else {
         const m = resolveMethod(cart, undefined, false);
@@ -500,7 +500,7 @@
         if ((attrs.Method || '') !== next.Method || (attrs._delivery_wanted || '') !== next._delivery_wanted) {
           cart = await json(config.routes.update, { attributes: next });
         }
-        cart = await syncLines(await json(config.routes.cartJs), m.how, attrs['Pick up date']);
+        cart = await syncLines(await json(config.routes.cartJs), m.how, (attrs.Date || attrs['Pick up date']));
       }
       cart = await json(config.routes.cartJs);
       document.querySelectorAll('[data-cart-count]').forEach((el) => (el.textContent = String(visibleCount(cart))));

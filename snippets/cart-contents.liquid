@@ -16,7 +16,7 @@
       assign pie_count = pie_count | plus: item.quantity
     endif
   endfor
-  assign pick_up_date = cart.attributes['Pick up date']
+  assign pick_up_date = cart.attributes['Date'] | default: cart.attributes['Pick up date']
   comment
     Method: "pick up" or "delivery" (cart attribute, set by assets/order.js).
     A cart with any slice is pick up only; _delivery_wanted says delivery
